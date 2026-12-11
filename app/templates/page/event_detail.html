@@ -11,34 +11,10 @@ context %} {% block content %}
   <div class="card-body relative z-10">
     <h1 class="text-white font-bold">YOUR UP COPMMING EVENT</h1>
     <h1 class="text-white font-bold text-4xl">
-      {{ event.title }} {{ event.start_date.strftime("%Y") }}
+      {{ event.title }}
 
-      <p class="flex items-center gap-2 p-2 text-lg">
-        <span class="material-symbols-outlined"> location_on </span>{{
-        event.location }}
-        <span>
-          <a
-            href="{{ event.location_link }}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-outline btn-success text-white"
-          >
-            Get Location In Google</a
-          >
-        </span>
-      </p>
-      <p class="flex items-center gap-2 p-2 text-lg">
-        <span class="material-symbols-outlined"> event </span> {{
-        event.start_date.strftime('%d') }} {{ event.end_date.strftime('%d') }}
-        {{ event.start_date.strftime('%b') }} {{
-        event.start_date.strftime('%Y')}}, Time {{ event.time.strftime('%I:%M
-        %p') }}
-      </p>
-
-      <label for="my_modal_7" class="btn rounded-full">
-        <span class="material-symbols-outlined"> qr_code </span> View Event QR
-        pass
-      </label>
+      <p class="flex items-center gap-2 p-2 text-lg"></p>
+      <p class="flex items-center gap-2 p-2 text-lg"></p>
 
       <!-- Hidden Checkbox -->
       <input type="checkbox" id="my_modal_7" class="modal-toggle" />
@@ -50,22 +26,12 @@ context %} {% block content %}
             <h1 class="text-blue-600 font-bold text-lg">EVENT ADMISSION</h1>
           </div>
           <!-- Moved outside the header flex container so it sits below the title -->
-          <h1 class="font-semibold text-lg text-black text-center">
-            Your EventKH pass
-          </h1>
 
           <div class="flex flex-col items-center text-center gap-4">
             <img
               src="{{ url_for('static', filename='image/qr.png')}}"
               class="flex justify-center"
             />
-
-            <h1 class="font-semibold text-lg text-black">
-              {{ event.title }} {{ event.start_date.strftime('%Y') }}
-            </h1>
-            <h1 class="font-semibold text-lg text-black">
-              PASS ID : {{ event.id[0:5] }} {{ event.location }}
-            </h1>
           </div>
           <label
             class="modal-backdrop btn bg-blue-600 text-white"
@@ -79,13 +45,13 @@ context %} {% block content %}
 </div>
 
 <div class="">
-  <h1 class="font-semibold p-2 text-xl">Who is this event for?</h1>
+  <h1 class="font-semibold p-2 text-xl">From Institude of health</h1>
   <p class="flex items-center gap-2 p-2 text-sm font-medium text-slate-600">
     {{ event.description }}
   </p>
 
   <hr />
-  <h1 class="font-semibold p-2 mt-2 text-xl">Nearby alternatives? ( Zone )</h1>
+  <h1 class="font-semibold p-2 mt-2 text-xl">More info</h1>
 
   <div class="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 p-4 m-4">
     {% for zone in zones %} {{ zone_card(id=zone.id, title=zone.title,
@@ -96,7 +62,7 @@ context %} {% block content %}
 {% endblock %} {% block action %}
 
 <label for="my_modal_6" class="btn btn-sm">
-  <span class="material-symbols-outlined">add_box</span> Zone
+  <span class="material-symbols-outlined">add_box</span> Doctor Appointment
 </label>
 
 <!-- Hidden Checkbox + Centered Modal -->

@@ -4,8 +4,8 @@ from  datetime import datetime, timezone
 
 
 
-class Event(db.Model):
-    __tablename__ = "events"
+class HealthContent(db.Model):
+    __tablename__ = "health_contents"
     id = db.Column(
         db.String(36), 
         primary_key=True, 
@@ -15,16 +15,9 @@ class Event(db.Model):
     image_url = db.Column(db.Text, nullable=True)
     public_id = db.Column(db.Text, nullable=True)
     
-    location = db.Column(db.String(100), nullable=False)
-    location_link = db.Column(db.Text, nullable=False)
-    
-    start_date = db.Column(db.Date, nullable=False)
-    end_date = db.Column(db.Date, nullable=False)
-    time = db.Column(db.Time, nullable=False)
-    
     description = db.Column(db.Text, nullable=False)
     
-    zones = db.relationship("Zone", back_populates="event", cascade="all, delete-orphan")
+    zones = db.relationship("Zone", back_populates="health_content", cascade="all, delete-orphan")
     
     created_at = db.Column(
         db.DateTime(timezone=True), 
@@ -54,8 +47,8 @@ class Zone(db.Model):
     location = db.Column(db.String(100), nullable=False)
     location_link = db.Column(db.Text, nullable=False)
 
-    event_id = db.Column(db.String(36), db.ForeignKey('events.id', ondelete="CASCADE"), nullable=False, index=True)
-    event = db.relationship("Event", back_populates="zones")
+    health_content_id = db.Column(db.String(36), db.ForeignKey('health_contents.id', ondelete="CASCADE"), nullable=False, index=True)
+    health_content = db.relationship("HealthContent", back_populates="zones")
     
     
     

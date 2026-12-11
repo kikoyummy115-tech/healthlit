@@ -22,10 +22,8 @@ context %} {% block content %}
 </div>
 
 <div class="p-4 m-4 grid lg:grid-cols-2 grid-cols-1 gap-4">
-  {% for event in events %} {{ event_card( id=event.id, title=event.title,
-  image_url=event.image_url, location=event.location,
-  start_date=event.start_date, end_date=event.end_date, time=event.time ) }} {%
-  else %}
+  {% for event in events %} {{ event_card( id=event.id, title=event.title, ) }}
+  {% else %}
   <div class="col-span-full text-center py-10 text-gray-500">
     No events found{% if search_query %} matching "{{ search_query }}"{% endif
     %}.
@@ -72,7 +70,7 @@ context %} {% block content %}
   {% endif %} {% endblock %} {% block action %}
 
   <label for="my_modal_6" class="btn btn-sm">
-    <span class="material-symbols-outlined">add_box</span> Event
+    <span class="material-symbols-outlined">add_box</span> Health Content
   </label>
 
   <!-- Hidden Checkbox + Centered Modal -->
@@ -100,66 +98,9 @@ context %} {% block content %}
             <input
               type="text"
               id="input-title"
-              placeholder="Cambodia Technology Innovative Application"
+              placeholder="How to prevent nose bleeding...."
               class="input input-bordered w-full"
               name="title"
-              required
-            />
-          </div>
-
-          <div class="form-control w-full">
-            <label class="label">Location Name *</label>
-            <input
-              class="input input-bordered w-full"
-              type="text"
-              name="location"
-              maxlength="100"
-              required
-            />
-          </div>
-
-          <div>
-            <label class="input validator">
-              Location URL :
-              <input
-                type="text"
-                required
-                placeholder="https://"
-                pattern="^(https?://)?([a-zA-Z0-9]([a-zA-Z0-9\-].*[a-zA-Z0-9])?\.)+[a-zA-Z].*$"
-                title="Must be valid URL"
-                class="w-full"
-                name="location_link"
-              />
-            </label>
-            <p class="validator-hint">Must be valid URL</p>
-          </div>
-
-          <div>
-            <label>Start Date *</label>
-            <input
-              type="date"
-              name="start_date"
-              class="input input-bordered w-full"
-              required
-            />
-          </div>
-
-          <div>
-            <label>End Date *</label>
-            <input
-              type="date"
-              name="end_date"
-              class="input input-bordered w-full"
-              required
-            />
-          </div>
-
-          <div>
-            <label>Time of Event *</label>
-            <input
-              type="time"
-              name="time"
-              class="input input-boredered"
               required
             />
           </div>
@@ -183,7 +124,7 @@ context %} {% block content %}
 
             <textarea
               id="input-description"
-              placeholder="For students who are interested in computer science..."
+              placeholder="#1. One must keep away from using too much brain energy that could lead to nose bleeding"
               class="textarea textarea-bordered w-full h-32"
               name="description"
               required

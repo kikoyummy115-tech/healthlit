@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, redirect, url_for, request, session, current_app
 from datetime import datetime
 from extension import db
-from app.models.event import Event, Zone, Book
+from app.models.event import HealthContent, Zone, Book
 from sqlalchemy import or_
 from flask_login import login_required, current_user
 
@@ -17,7 +17,7 @@ main = Blueprint("main", __name__)
 
 @main.route('/', methods=['GET'])
 def explore_events():
-    latest_events = Event.query.order_by(Event.id.desc()).limit(3).all()
+    latest_events = HealthContent.query.order_by(HealthContent.id.desc()).limit(3).all()
     return render_template("page/explore.html", events=latest_events)
 
 
@@ -30,14 +30,13 @@ def get_events():
     page = request.args.get("page", 1, type=int)
     per_page = 18
     
-    query = Event.query.order_by(Event.start_date.desc())
+    query = HealthContent.query.order_by(HealthContent.id.desc())
     
     if search_query:
         query = query.filter(
             or_(
-                Event.title.ilike(f"%{search_query}%"),
-                Event.location.ilike(f"%{search_query}%"),
-                Event.description.ilike(f"%{search_query}%")
+                HealthContent.title.ilike(f"%{search_query}%"),
+                HealthContent.description.ilike(f"%{search_query}%")
             )
         )
 
@@ -58,19 +57,9 @@ def create_event():
     
     if request.method == "POST":
         title = request.form.get("title")
-        location = request.form.get("location")
-        location_link = request.form.get("location_link")
         description = request.form.get("description")
             
         image = request.files.get("image")
-
-        start_date_str = request.form.get("start_date") # Expected: YYYY-MM-DD
-        end_date_str = request.form.get("end_date")     # Expected: YYYY-MM-DD
-        time_str = request.form.get("time")             # Expected: HH:MM
-
-        start_date = datetime.strptime(start_date_str, "%Y-%m-%d").date()
-        end_date = datetime.strptime(end_date_str, "%Y-%m-%d").date()
-        event_time = datetime.strptime(time_str, "%H:%M").time()
 
         upload_result = None
         
@@ -84,13 +73,8 @@ def create_event():
             public_url = upload_result["public_id"]
             
             # Create Event
-            event = Event(
+            event = HealthContent(
                 title=title,
-                location=location,
-                location_link=location_link,
-                start_date=start_date,
-                end_date=end_date,
-                time=event_time,
                 image_url=image_url,
                 public_id=public_url,
                 description=description
@@ -110,7 +94,7 @@ def create_event():
 @main.route("/event/<event_id>/delete", methods=["POST"])
 @login_required
 def delete_event(event_id):
-    event = Event.query.get_or_404(event_id)
+    event = HealthContent.query.get_or_404(event_id)
     
     if not event:
         print("Event does not exist")
@@ -136,7 +120,7 @@ def delete_event(event_id):
 @main.route("/event/<event_id>", methods=['GET'])
 @login_required
 def event(event_id):
-    event = Event.query.get_or_404(event_id)
+    event = HealthContent.query.get_or_404(event_id)
     
     zones = event.zones
     print(event_id)
